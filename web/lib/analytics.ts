@@ -43,4 +43,7 @@ export const analytics = {
   locationResponse(response: "accept" | "dismiss") {
     track("location_response", { response });
   },
+  installPrompt(action: "click" | "accepted" | "declined" | "dismiss" | "ios_steps" | "installed") {
+    track("install_prompt", { action });
+  },
 };
