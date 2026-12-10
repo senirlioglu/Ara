@@ -2,6 +2,7 @@ import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import ServiceWorkerRegistrar from "./components/ServiceWorkerRegistrar";
 import ClientProviders from "./components/ClientProviders";
+import InstallBanner from "./components/InstallBanner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -38,12 +39,21 @@ export default function RootLayout({
           gtag('js', new Date());
           gtag('config', 'G-45WGM4W8SZ');
         `}</Script>
+        {/* Yükleme olayı React yüklenmeden önce gelebilir; kaçmasın diye en başta yakalanır.
+            InstallBanner bunu window.__kurulumOlayi'ndan okur. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__kurulumOlayi=e;window.dispatchEvent(new Event('kurulum-hazir'));});",
+          }}
+        />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <ServiceWorkerRegistrar />
         <ClientProviders>{children}</ClientProviders>
+        <InstallBanner />
       </body>
     </html>
   );
